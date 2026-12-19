@@ -1,5 +1,7 @@
 # Home Assistant — Leridian Smart Recirc
 
+> **This is a fork** of [astyrrian1/ha-smart-recirc](https://github.com/astyrrian1/ha-smart-recirc) (MIT). The upstream protocol library is not public, so this fork carries the MIT-licensed copy that upstream ships inside its v0.3.0 release (`custom_components/smart_recirc/_vendor`, library commit `b10871c6`). That makes the fork installable straight from the repository, with no private dependency. See [Fork notes](#fork-notes).
+
 Home Assistant integration and dashboards for Smart Recirculation Control 32. The independent Python protocol library lives in [leridian-smart-recirc](https://github.com/astyrrian1/leridian-smart-recirc).
 
 Version **0.4.0** uses a persistent local push connection with automatic reconnect and no periodic polling. It preserves 22 existing entities, adds an optional calibrated gallons-per-minute flow sensor, and supplies validated controls, schedules and bounded logs. See [installation](docs/installation.md), [flow calibration](docs/flow-calibration.md), [push behavior and live verification](docs/persistent-push.md), [Mechanical dashboard](docs/dashboard.md) and [parity limitations](docs/parity-matrix.md).
@@ -35,3 +37,9 @@ Controller connections may re-enable smart timers. Password authentication, prov
 ## License
 
 Original integration code is [MIT licensed](LICENSE). The HACS release includes the integration license and the pinned Python library’s MIT notice.
+
+## Fork notes
+
+- **Library:** `custom_components/smart_recirc/_vendor/leridian_smart_recirc` is copied unchanged from upstream's v0.3.0 release asset. Its MIT license and `library-provenance.json` (commit `b10871c6`, the commit `library.lock.json` pins) are kept beside it. Upstream's `tools/build_integration.py` still expects a private checkout and is not used here.
+- **Install:** in HACS, add this repository as a custom repository (type Integration) and download it, or copy `custom_components/smart_recirc` into your Home Assistant `config/custom_components/`.
+- **CI:** runs Ruff and the Home Assistant simulator tests on GitHub-hosted runners against the vendored library.
