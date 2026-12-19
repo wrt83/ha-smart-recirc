@@ -1,5 +1,8 @@
 # Home Assistant — Leridian Smart Recirc
 
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=wrt83&repository=ha-smart-recirc&category=integration)
+[![Open your Home Assistant instance and start setting up Leridian Smart Recirc.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=smart_recirc)
+
 > **This is a fork** of [astyrrian1/ha-smart-recirc](https://github.com/astyrrian1/ha-smart-recirc) (MIT). The upstream protocol library is not public, so this fork carries the MIT-licensed copy that upstream ships inside its v0.3.0 release (`custom_components/smart_recirc/_vendor`, library commit `b10871c6`). That makes the fork installable straight from the repository, with no private dependency. See [Fork notes](#fork-notes).
 
 Home Assistant integration and dashboards for Smart Recirculation Control 32. The independent Python protocol library lives in [leridian-smart-recirc](https://github.com/astyrrian1/leridian-smart-recirc).
@@ -41,5 +44,5 @@ Original integration code is [MIT licensed](LICENSE). The HACS release includes 
 ## Fork notes
 
 - **Library:** `custom_components/smart_recirc/_vendor/leridian_smart_recirc` is copied unchanged from upstream's v0.3.0 release asset. Its MIT license and `library-provenance.json` (commit `b10871c6`, the commit `library.lock.json` pins) are kept beside it. Upstream's `tools/build_integration.py` still expects a private checkout and is not used here.
-- **Install:** in HACS, add this repository as a custom repository (type Integration) and download it, or copy `custom_components/smart_recirc` into your Home Assistant `config/custom_components/`.
+- **Install:** press the first button above to open this repository in HACS (it adds it as a custom repository), download it and restart Home Assistant, then press the second button to add the controller. Without HACS, copy `custom_components/smart_recirc` into your Home Assistant `config/custom_components/`.
 - **CI:** runs Ruff and the Home Assistant simulator tests on GitHub-hosted runners against the vendored library.
