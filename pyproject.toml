@@ -1,11 +1,12 @@
 [tool.ruff]
 target-version = "py313"
 line-length = 100
+extend-exclude = ["custom_components/smart_recirc/_vendor"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "custom_components/smart_recirc/_vendor"]
 asyncio_mode = "auto"
